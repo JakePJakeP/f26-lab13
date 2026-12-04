@@ -19,3 +19,7 @@ target/
 # Lab forks are public; agent transcripts never belong in a lab repo.
 # Assignment repos are private and DO commit transcripts/.
 transcripts/
+
+# Local Milestone 2 HTTP/scan logs (machine paths); evidence summarized in NOTES.md
+milestone2-*.log
+milestone2-*-scan.txt

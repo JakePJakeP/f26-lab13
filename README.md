@@ -81,3 +81,5 @@ creates when it starts.
 - Setup and the scan: `SETUP.md`
 
 See the Lab 13 handout on the course page for the milestones you show a TA.
+
+**AI assistance:** Cursor agent (Composer 2.5 Fast) for setup, security triage, exploit reproduction, fix, tests, and documentation.

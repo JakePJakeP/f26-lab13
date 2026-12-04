@@ -110,6 +110,23 @@ class ServiceMainTest {
     }
 
     @Test
+    void traversalReceiptRequestIsNotFound() throws Exception {
+        walkup("GHC-4401", "Ana", 45);
+        Path escapeTarget = receiptDir.getParent().resolve("outside-receipt.txt");
+        java.nio.file.Files.writeString(escapeTarget, "must not leak");
+
+        HttpRequest request = HttpRequest.newBuilder(
+                        URI.create("http://localhost:" + server.getAddress().getPort()
+                                + "/api/receipts/..%2Foutside-receipt.txt"))
+                .GET()
+                .build();
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        assertEquals(404, response.statusCode());
+        assertTrue(response.body().contains("no such receipt"), response.body());
+    }
+
+    @Test
     void walkupForAnUnknownRoomIsNotFound() throws Exception {
         assertEquals(404, walkup("WEH-9999", "Ana", 30).statusCode());
     }

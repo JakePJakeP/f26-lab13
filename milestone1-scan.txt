@@ -1,0 +1,10 @@
+Command: mvn compile spotbugs:check
+Finished at: 2026-12-03T23:49:45-05:00
+Result: BUILD FAILURE (expected when findings are reported)
+Plugin: com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0:check
+Summary: BugInstance size is 3; Error size is 0; Total bugs: 3
+
+[ERROR] Medium: This API (java/nio/file/Paths.get(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;) reads a file whose location might be specified by user input [edu.cmu.cs214.walkup.receipts.Receipts, edu.cmu.cs214.walkup.ServiceMain, edu.cmu.cs214.walkup.ServiceMain] At Receipts.java:[line 46]At ServiceMain.java:[line 171]At ServiceMain.java:[line 174] PATH_TRAVERSAL_IN
+[ERROR] Medium: This API (java/nio/file/Paths.get(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;) reads a file whose location might be specified by user input [edu.cmu.cs214.walkup.receipts.Receipts] At Receipts.java:[line 40] PATH_TRAVERSAL_IN
+[ERROR] Medium: This random generator (java.util.Random) is predictable [edu.cmu.cs214.walkup.traffic.TrafficRunner] At TrafficRunner.java:[line 53] PREDICTABLE_RANDOM
+[ERROR] Failed to execute goal com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0:check (default-cli) on project campusreserve-walkup: failed with 3 bugs and 0 errors -> [Help 1]
